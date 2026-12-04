@@ -1,10 +1,21 @@
 [
   {
+    "company": "Algorithm",
+    "website": "https://www.algorithm.bz",
+    "position": "Senior Software Engineer",
+    "startDate": "2026-11-23",
+    "endDate": null,
+    "oneLine": "",
+    "bullets": [
+    ],
+    "volunteer": false
+  },
+  {
     "company": "PuppyDog.io",
     "website": "https://www.puppydog.io",
     "position": "Software Engineer",
     "startDate": "2025-06-16",
-    "endDate": null,
+    "endDate": "2026-12-04",
     "oneLine": "Sole backend, DevOps, and AI/ML engineer; also manage 2 frontend engineers and 1 QA.",
     "bullets": [
       "Designed and built the mass personalization engine — the product's core differentiator — scaling from 10 to 10,000+ prospects per job, unattended.",
@@ -20,7 +31,7 @@
     "website": "https://www.imsciences.edu.pk",
     "position": "Corporate Advisor",
     "startDate": "2024-08-12",
-    "endDate": null,
+    "endDate": "2026-08-31",
     "oneLine": "Corporate board advisor bringing industry perspective to modernize curriculum and strategy.",
     "bullets": [
       "Partnered with industry leaders to provide strategic guidance to IMSciences.",
