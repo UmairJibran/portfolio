@@ -44,6 +44,7 @@ type Experience = {
 };
 
 const companyLogos: Record<string, string> = {
+  Algorithm:"/assets/logos/algorithm.webp",
   "PuppyDog.io": "/assets/logos/puppydog.webp",
   Productbox: "/assets/logos/productbox.webp",
   "IM Sciences": "/assets/logos/imsciences.webp",
