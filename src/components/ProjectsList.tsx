@@ -47,6 +47,11 @@ export function ProjectsList({ projects }: { projects: ProjectItem[] }) {
                 <h3 className="text-base font-semibold text-foreground transition-colors group-hover:text-link md:text-lg">
                   {project.name}
                 </h3>
+                {project.industry && (
+                  <span className="rounded border border-edge/60 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wide text-faint">
+                    {project.industry}
+                  </span>
+                )}
                 {project.featured && (
                   <span className="inline-flex items-center gap-1 rounded border border-brand/30 bg-brand/5 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wide text-brand">
                     <Star className="h-2.5 w-2.5" aria-hidden />

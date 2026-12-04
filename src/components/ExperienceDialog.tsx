@@ -43,6 +43,7 @@ export function ExperienceDialog({
                     year: "numeric",
                   })
                 : "Present"}
+              {experience.industry ? ` · ${experience.industry}` : ""}
             </span>
           </DialogTitle>
         </DialogHeader>

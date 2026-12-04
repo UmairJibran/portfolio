@@ -168,6 +168,9 @@ function workHistoryNode() {
         startDate: role.startDate,
         ...(role.endDate ? { endDate: role.endDate } : {}),
         description: [role.oneLine, ...role.bullets].join(" "),
+        ...(role.industry
+          ? { disambiguatingDescription: `Industry: ${role.industry}` }
+          : {}),
         ...(role.volunteer ? { additionalType: "VolunteerRole" } : {}),
         worksFor: organization(role.company, role.website),
       },
@@ -271,6 +274,9 @@ export function projectsGraph() {
             "@type": project.source ? "SoftwareSourceCode" : "CreativeWork",
             name: project.name,
             description: project.description,
+            ...(project.industry
+              ? { about: { "@type": "Thing", name: project.industry } }
+              : {}),
             ...(project.url ? { url: project.url } : {}),
             ...(project.source ? { codeRepository: project.source } : {}),
             ...(project.tech?.length

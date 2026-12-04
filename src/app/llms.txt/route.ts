@@ -7,7 +7,7 @@ import testimonials from "@/data/testimonials.json";
 import { WRITING_URL } from "@/lib/writing";
 import { fetchStories, STORIES_REVALIDATE } from "@/lib/stories";
 import { SITE_URL } from "@/lib/structuredData";
-import { currentRole, roles } from "@/lib/experience";
+import { currentRole, industries, roles } from "@/lib/experience";
 import type { ProjectItem } from "@/types/project";
 
 export const revalidate = STORIES_REVALIDATE;
@@ -51,7 +51,7 @@ function workHistory(): string {
     "",
     ...roles.flatMap((role) => [
       `### ${role.position} — ${role.company}${role.volunteer ? " (volunteer)" : ""}`,
-      `${monthYear(role.startDate)} – ${role.endDate ? monthYear(role.endDate) : "present"} · ${role.website}`,
+      `${monthYear(role.startDate)} – ${role.endDate ? monthYear(role.endDate) : "present"} · ${role.website}${role.industry ? ` · Industry: ${role.industry}` : ""}`,
       "",
       role.oneLine,
       "",
@@ -67,6 +67,7 @@ function projects(): string {
     "",
     ...(portfolio as ProjectItem[]).map((project) => {
       const parts = [`- **${project.name}** — ${project.description}`];
+      if (project.industry) parts.push(`Industry: ${project.industry}.`);
       if (project.tech?.length)
         parts.push(`Stack: ${project.tech.join(", ")}.`);
       if (project.url) parts.push(`Live: ${project.url}`);
@@ -147,6 +148,7 @@ function body(writingSection: string): string {
 - **Name:** ${FULL_NAME}
 - **Headline:** Backend, DevOps, and AI/LLM engineer
 ${currentRole ? `- **Current role:** ${currentRole.position} at ${currentRole.company} (since ${monthYear(currentRole.startDate)})\n` : ""}- **Status:** ${hiring.availability} — ${hiring.roleTypes.join(" or ")}
+- **Industries worked in:** ${industries.join(", ")}
 - **Roles that fit:** ${hiring.titles.join(", ")}
 - **Based in:** ${hiring.base.city}, ${hiring.base.region}, Pakistan (${hiring.base.timezone}) — full-day overlap with Europe, morning overlap with North America
 - **Will work from / relocate to:** ${hiring.preferredRegions.join(", ")}

@@ -278,6 +278,11 @@ function RoleRow({ role }: { role: Experience }) {
           <span className="font-mono text-sm text-muted-foreground">
             {role.company}
           </span>
+          {role.industry && (
+            <span className="rounded border border-edge/60 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wide text-faint">
+              {role.industry}
+            </span>
+          )}
           {role.volunteer && (
             <span className="rounded border border-info/40 bg-info/10 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wide text-info">
               volunteer
