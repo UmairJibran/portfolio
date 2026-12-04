@@ -3,6 +3,7 @@ export type ProjectItem = {
   name: string;
   url: string | null;
   description: string;
+  industry?: string;
   logo: string;
   source: string | null;
   caseStudies?: { label: string; url: string }[];
