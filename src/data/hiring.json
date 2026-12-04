@@ -28,7 +28,7 @@
     },
     {
       "question": "What does he actually build?",
-      "answer": "Backend systems and the infrastructure under them: Node.js and Python services, event-driven and serverless architectures on AWS and GCP, observability with Datadog, and agentic LLM workflows. At PuppyDog.io he is the sole backend, DevOps, and AI/ML engineer, and also manages two frontend engineers and a QA engineer."
+      "answer": "Backend systems and the infrastructure under them: Node.js and Python services, event-driven and serverless architectures on AWS and GCP, observability with Datadog, and agentic LLM workflows. He is currently a Senior Software Engineer at Algorithm, working on a telehealth product; before that he was the sole backend, DevOps, and AI/ML engineer at PuppyDog.io, where he also managed two frontend engineers and a QA engineer."
     },
     {
       "question": "Which integrations has he shipped?",

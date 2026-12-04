@@ -5,8 +5,12 @@
     "position": "Senior Software Engineer",
     "startDate": "2026-11-23",
     "endDate": null,
-    "oneLine": "Focused on building scalable systems, improving development workflows through AI assisted engineering, and translating unclear and incomplete product requirements into production grade solutions.",
-    "bullets": [],
+    "oneLine": "Contributing to a telehealth product, with a focus on scalable systems and AI-assisted engineering.",
+    "focus": "telehealth product",
+    "bullets": [
+      "Working AI-assisted engineering into the day-to-day development workflow.",
+      "Taking vague or half-finished product requirements and turning them into software that holds up in production."
+    ],
     "volunteer": false
   },
   {
@@ -15,7 +19,7 @@
     "position": "Software Engineer",
     "startDate": "2025-06-16",
     "endDate": "2026-12-04",
-    "oneLine": "Sole backend, DevOps, and AI/ML engineer; also manage 2 frontend engineers and 1 QA.",
+    "oneLine": "Sole backend, DevOps, and AI/ML engineer; also managed 2 frontend engineers and 1 QA.",
     "bullets": [
       "Designed and built the mass personalization engine — the product's core differentiator — scaling from 10 to 10,000+ prospects per job, unattended.",
       "Led hybrid AWS→GCP migration of the AI compute layer, cutting infrastructure cost by 36%.",

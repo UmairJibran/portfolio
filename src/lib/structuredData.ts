@@ -9,13 +9,13 @@
  */
 import meta from "@/data/meta.json";
 import profile from "@/data/profile.json";
-import experience from "@/data/experience.json";
 import skills from "@/data/skills.json";
 import integrations from "@/data/integrations.json";
 import hiring from "@/data/hiring.json";
 import testimonials from "@/data/testimonials.json";
 import portfolio from "@/data/portfolio.json";
 import { WRITING_URL } from "@/lib/writing";
+import { currentRole, roles } from "@/lib/experience";
 import type { ProjectItem } from "@/types/project";
 
 export const SITE_URL = meta.metadataBase.replace(/\/$/, "");
@@ -25,8 +25,11 @@ export const WEBSITE_ID = `${SITE_URL}/#website`;
 
 const FULL_NAME = `${profile.name.firstName} ${profile.name.lastName}`;
 
-/** Current, non-volunteer role — drives `worksFor`. */
-const currentRole = experience.find((e) => !e.endDate && !e.volunteer);
+const currentRoleSummary = currentRole
+  ? `${currentRole.position} at ${currentRole.company}${
+      currentRole.focus ? `, working on a ${currentRole.focus}` : ""
+    }; `
+  : "";
 
 /** Everything the stack and integration sections list, de-duplicated. */
 const expertise = Array.from(
@@ -75,8 +78,7 @@ export function personNode() {
     jobTitle: hiring.titles,
     description:
       "Backend, DevOps, and AI/LLM engineer. Builds Node.js and Python services on AWS and GCP, agentic LLM workflows, and the CRM and automation integrations around them.",
-    disambiguatingDescription:
-      "Sole backend, DevOps, and AI/ML engineer at PuppyDog.io; open to full-time remote engineering roles and to relocating within Europe or North America.",
+    disambiguatingDescription: `${currentRoleSummary}open to full-time remote engineering roles and to relocating within Europe or North America.`,
     email: `mailto:${profile.email}`,
     address: {
       "@type": "PostalAddress",
@@ -156,8 +158,8 @@ function workHistoryNode() {
     name: `Work history — ${FULL_NAME}`,
     about: { "@id": PERSON_ID },
     itemListOrder: "https://schema.org/ItemListOrderDescending",
-    numberOfItems: experience.length,
-    itemListElement: experience.map((role, index) => ({
+    numberOfItems: roles.length,
+    itemListElement: roles.map((role, index) => ({
       "@type": "ListItem",
       position: index + 1,
       item: {

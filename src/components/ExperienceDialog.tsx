@@ -6,19 +6,8 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from "@/components/ui/dialog";
-
-type Experience = {
-  company: string;
-  website: string;
-  position: string;
-  startDate: string;
-  endDate: string | null;
-  oneLine: string;
-  bullets: string[];
-  volunteer: boolean;
-};
+import type { Experience } from "@/lib/experience";
 
 export function ExperienceDialog({
   experience,

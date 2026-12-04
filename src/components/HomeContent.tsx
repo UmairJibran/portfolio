@@ -25,26 +25,15 @@ import { RecentWriting } from "@/components/RecentWriting";
 import { Terminal, type TerminalLine } from "@/components/Terminal";
 import { SectionHeading, Em } from "@/components/SectionHeading";
 import profile from "@/data/profile.json";
-import experience from "@/data/experience.json";
 import testimonials from "@/data/testimonials.json";
 import hiring from "@/data/hiring.json";
 import { WRITING_URL, writingLinkProps } from "@/lib/writing";
+import { currentRole, roles, type Experience } from "@/lib/experience";
 import type { Story } from "@/types/story";
 import type { ITestimonial } from "@/types/testimonial";
 
-type Experience = {
-  company: string;
-  website: string;
-  position: string;
-  startDate: string;
-  endDate: string | null;
-  oneLine: string;
-  bullets: string[];
-  volunteer: boolean;
-};
-
 const companyLogos: Record<string, string> = {
-  Algorithm:"/assets/logos/algorithm.webp",
+  Algorithm: "/assets/logos/algorithm.webp",
   "PuppyDog.io": "/assets/logos/puppydog.webp",
   Productbox: "/assets/logos/productbox.webp",
   "IM Sciences": "/assets/logos/imsciences.webp",
@@ -58,13 +47,24 @@ const HERO_SESSION: TerminalLine[] = [
   { kind: "command", text: "whoami" },
   { kind: "output", text: "umair jibran — backend · devops · ai/llm engineer" },
   { kind: "blank" },
-  { kind: "command", text: "cat ./current-role.txt" },
-  {
-    kind: "info",
-    text: "sole backend, devops & ai/ml engineer at puppydog.io",
-  },
-  { kind: "output", text: "also managing 2 frontend engineers and 1 qa" },
-  { kind: "blank" },
+  ...(currentRole
+    ? ([
+        { kind: "command", text: "cat ./current-role.txt" },
+        {
+          kind: "info",
+          text: `${currentRole.position} at ${currentRole.company}`.toLowerCase(),
+        },
+        ...(currentRole.focus
+          ? ([
+              {
+                kind: "output",
+                text: `contributing to a ${currentRole.focus}`.toLowerCase(),
+              },
+            ] satisfies TerminalLine[])
+          : []),
+        { kind: "blank" },
+      ] satisfies TerminalLine[])
+    : []),
   { kind: "command", text: "./availability --check" },
   { kind: "success", text: "open to full-time remote roles" },
   { kind: "success", text: "open to relocation — eu / north america" },
@@ -111,7 +111,7 @@ function Hero() {
           </div>
 
           <div
-            className="mb-8 max-w-2xl text-[15px] leading-relaxed text-muted-foreground [&_a]:text-link [&_a]:hover:underline [&_img]:mx-1 [&_img]:inline-block [&_img]:h-[18px] [&_img]:w-[18px] [&_strong]:font-medium [&_strong]:text-foreground"
+            className="mb-8 max-w-2xl text-[15px] leading-relaxed text-muted-foreground [&_a]:text-link [&_img]:mx-1 [&_img]:inline-block [&_img]:h-[18px] [&_img]:w-[18px] [&_strong]:font-medium [&_strong]:text-foreground"
             dangerouslySetInnerHTML={{ __html: profile.extraInfo }}
           />
 
@@ -433,7 +433,7 @@ export function HomeContent({ stories }: { stories: Story[] }) {
             aria-hidden
             className="absolute bottom-10 left-0 top-2 w-px bg-gradient-to-b from-edge via-edge/60 to-transparent"
           />
-          {experience.map((role) => (
+          {roles.map((role) => (
             <RoleRow key={`${role.company}-${role.startDate}`} role={role} />
           ))}
         </div>
