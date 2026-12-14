@@ -46,5 +46,17 @@
     "employerSite": "https://waypointconverts.com/",
     "twitter": null,
     "image": "/assets/images/terri-sullivan.webp"
+  },
+  {
+    "name": "Fahad Aziz",
+    "designationAtTime": "CEO",
+    "employerAtTime": "PuppyDog.io",
+    "linkedin": "fahadaziz449",
+    "testimonial": "It was great working with Umair. He was always a step ahead, very technical, and also a great problem solver. He will be a great asset to any organization he becomes part of. Would love to work with him again.",
+    "email": "fahad@puppydog.io",
+    "personalSite": null,
+    "employerSite": "https://puppydog.io/",
+    "twitter": null,
+    "image": "/assets/images/fahad.webp"
   }
 ]
