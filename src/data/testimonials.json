@@ -1,5 +1,29 @@
 [
   {
+    "name": "Fahad Aziz",
+    "designationAtTime": "CEO",
+    "employerAtTime": "PuppyDog.io",
+    "linkedin": "fahadaziz449",
+    "testimonial": "It was great working with Umair. He was always a step ahead, very technical, and also a great problem solver. He will be a great asset to any organization he becomes part of. Would love to work with him again.",
+    "email": "fahad@puppydog.io",
+    "personalSite": null,
+    "employerSite": "https://puppydog.io/",
+    "twitter": null,
+    "image": "/assets/images/fahad.webp"
+  },
+  {
+    "name": "Terri O'Sullivan",
+    "designationAtTime": "CEO",
+    "employerAtTime": "Waypoint",
+    "linkedin": "terrisullivan",
+    "testimonial": "I enjoyed working with Jibran and ProductBox while building a new technology application in 2023 and 2024. He is knowledgeable, organized, responsive, and a great software engineer. Not to mention, he is a joy to work with, and I highly recommend him.",
+    "email": null,
+    "personalSite": null,
+    "employerSite": "https://waypointconverts.com/",
+    "twitter": null,
+    "image": "/assets/images/terri-sullivan.webp"
+  },
+  {
     "name": "Waleed Waseem",
     "designationAtTime": "Co-founder and CEO",
     "employerAtTime": "Productbox",
@@ -34,17 +58,5 @@
     "employerSite": "https://productbox.dev",
     "twitter": "saifcodes",
     "image": "/assets/images/saif-sajid.webp"
-  },
-  {
-    "name": "Terri O'Sullivan",
-    "designationAtTime": "CEO",
-    "employerAtTime": "Waypoint",
-    "linkedin": "terrisullivan",
-    "testimonial": "I enjoyed working with Jibran and ProductBox while building a new technology application in 2023 and 2024. He is knowledgeable, organized, responsive, and a great software engineer. Not to mention, he is a joy to work with, and I highly recommend him.",
-    "email": null,
-    "personalSite": null,
-    "employerSite": "https://waypointconverts.com/",
-    "twitter": null,
-    "image": "/assets/images/terri-sullivan.webp"
   }
 ]
