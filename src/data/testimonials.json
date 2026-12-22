@@ -24,6 +24,18 @@
     "image": "/assets/images/terri-sullivan.webp"
   },
   {
+    "name": "Pierce Gaynor",
+    "designationAtTime": "Co-founder & Head of Product",
+    "employerAtTime": "PuppyDog.io",
+    "linkedin": "piercegaynor",
+    "testimonial": "Jibran is one of the most dependable engineers I've had the pleasure of working with. He consistently took full ownership, broke ambiguous projects into clear plans, and was someone we could always count on. He is insightful, sharp, and an excellent teammate. Any team would be lucky to have him.",
+    "email": null,
+    "employerSite": "https://puppydog.io/",
+    "twitter": null,
+    "image": "/assets/images/pierce.webp",
+    "personalSite": null
+  },
+  {
     "name": "Waleed Waseem",
     "designationAtTime": "Co-founder and CEO",
     "employerAtTime": "Productbox",
