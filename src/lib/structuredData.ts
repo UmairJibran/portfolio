@@ -270,7 +270,7 @@ export function projectsGraph() {
         url: `${SITE_URL}/projects`,
         name: "Projects",
         description:
-          "Software Umair Jibran has built — product work, open-source tools, and non-profit projects — with the stack behind each one.",
+          "Software Umair Jibran has built — product work, open-source tools, and a non-profit site — with the stack behind each one.",
         inLanguage: "en",
         isPartOf: { "@id": WEBSITE_ID },
         about: { "@id": PERSON_ID },

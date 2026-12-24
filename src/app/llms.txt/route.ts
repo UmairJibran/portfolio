@@ -188,8 +188,8 @@ ${currentRole ? `- **Current role:** ${currentRole.position} at ${currentRole.co
 
 - **Owns the whole stack in production.** Was the sole backend, DevOps, and AI/ML engineer on a live product at PuppyDog.io, while also managing two frontend engineers and a QA engineer — the breadth of a team lead with the hands-on depth of a senior IC.
 - **Scale with evidence.** Designed the mass personalization engine that took PuppyDog.io from 10 to 10,000+ prospects per job, unattended.
-- **Cost engineering that holds up.** A hybrid AWS-to-GCP migration of the AI compute layer cut infrastructure cost 36%; a media-pipeline redesign cut monthly infra cost by roughly 80% across 11 independent services, with only one needing a GPU.
-- **Raises engineering standards, not just features.** Took backend test coverage from 0 to about 75% incrementally (~1.2k tests) and shifted the release cadence from every two weeks to daily.
+- **Cost engineering that holds up.** A hybrid AWS-to-GCP migration of the AI compute layer cut infrastructure cost 36%; separately, splitting one tightly coupled media pipeline into 11 independent services, only one of which needs a GPU, cut monthly infrastructure cost by roughly 80%. That redesign shipped with about 1,200 tests.
+- **Raises engineering standards, not just features.** Took backend test coverage from 0 to about 75% incrementally and shifted the release cadence from every two weeks to daily.
 - **Knows the modern GPU/serverless tradeoffs.** Introduced a Cloud Run streaming pattern for long-running GPU inference: true scale-to-zero, per-request GPU pricing, and an API server that never blocks.
 - **Integration work is a core strength, not an afterthought.** CRMs, automation platforms, messaging, and developer platforms — including the unglamorous parts: signature verification, idempotency, replay handling, and rate-limit backoff.
 - **Writes it all down.** Public, detailed case studies on the architecture decisions and what they cost.
