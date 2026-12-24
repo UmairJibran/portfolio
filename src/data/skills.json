@@ -7,7 +7,9 @@
       "Python",
       "Serverless",
       "Event-driven architecture",
+      "PostgreSQL",
       "MySQL",
+      "DynamoDB",
       "Redis"
     ]
   },
@@ -16,7 +18,9 @@
     "items": [
       "AWS",
       "GCP",
+      "Terraform",
       "Docker",
+      "Kubernetes",
       "GitHub Actions",
       "Datadog"
     ]
@@ -24,9 +28,10 @@
   {
     "category": "AI / LLM",
     "items": [
-      "OpenAI APIs",
+      "OpenAI & Anthropic APIs",
       "Agentic workflows",
       "RAG pipelines",
+      "PyTorch GPU inference",
       "Prompt engineering"
     ]
   },
