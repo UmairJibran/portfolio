@@ -95,7 +95,8 @@ export default function OpengraphImage() {
             ))}
           </div>
           <div style={{ display: "flex", fontSize: 30, color: BRAND }}>
-            {hiring.availability} · {hiring.preferredRegions.join(" / ")}
+            {hiring.availability} · Remote, or relocating to{" "}
+            {hiring.relocationRegions.join(" / ")}
           </div>
         </div>
       </div>

@@ -125,7 +125,7 @@ export function personNode() {
       description:
         "Designs and runs backend systems, cloud infrastructure, and LLM-powered workflows, including the CRM, automation, and messaging integrations that feed them.",
       skills: expertise.join(", "),
-      occupationLocation: hiring.preferredRegions.map((region) => ({
+      occupationLocation: hiring.relocationRegions.map((region) => ({
         "@type": "AdministrativeArea",
         name: region,
       })),
@@ -134,7 +134,7 @@ export function personNode() {
       "@type": "Demand",
       name: `${hiring.availability}: ${hiring.roleTypes.join(" or ")}`,
       availability: "https://schema.org/InStock",
-      areaServed: hiring.preferredRegions.map((region) => ({
+      areaServed: hiring.relocationRegions.map((region) => ({
         "@type": "AdministrativeArea",
         name: region,
       })),

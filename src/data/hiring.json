@@ -16,7 +16,7 @@
     "country": "PK",
     "timezone": "UTC+5"
   },
-  "preferredRegions": ["Europe", "North America", "Remote"],
+  "relocationRegions": ["Europe", "North America"],
   "faq": [
     {
       "question": "Is Umair Jibran available for hire?",

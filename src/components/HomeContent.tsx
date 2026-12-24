@@ -112,11 +112,17 @@ function Hero() {
             <Em>integrations</Em> between them.
           </h1>
 
-          <div className="mb-6 flex items-center gap-2 font-mono text-xs text-faint">
-            <MapPin className="h-3.5 w-3.5" aria-hidden />
-            {hiring.base.city}, Pakistan ({hiring.base.timezone}) ·{" "}
-            {hiring.preferredRegions.join(" / ")}
-          </div>
+          <ul className="mb-6 space-y-1.5 font-mono text-xs text-faint">
+            <li className="flex items-start gap-2">
+              <MapPin className="mt-px h-3.5 w-3.5 shrink-0" aria-hidden />
+              Based in {hiring.base.city}, Pakistan ({hiring.base.timezone})
+            </li>
+            <li className="flex items-start gap-2">
+              <Globe className="mt-px h-3.5 w-3.5 shrink-0" aria-hidden />
+              Open to remote work, or relocating to{" "}
+              {hiring.relocationRegions.join(" or ")}
+            </li>
+          </ul>
 
           <div
             className="mb-8 max-w-2xl text-[15px] leading-relaxed text-muted-foreground [&_a]:text-link [&_img]:mx-1 [&_img]:inline-block [&_img]:h-[18px] [&_img]:w-[18px] [&_strong]:font-medium [&_strong]:text-foreground"

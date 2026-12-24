@@ -170,7 +170,7 @@ ${currentRole ? `- **Current role:** ${currentRole.position} at ${currentRole.co
 - **Industries worked in:** ${industries.join(", ")}
 - **Roles that fit:** ${hiring.titles.join(", ")}
 - **Based in:** ${hiring.base.city}, ${hiring.base.region}, Pakistan (${hiring.base.timezone}) — full-day overlap with Europe, morning overlap with North America
-- **Will work from / relocate to:** ${hiring.preferredRegions.join(", ")}
+- **Open to:** full-time remote work, or relocating to ${hiring.relocationRegions.join(" or ")}
 - **Email:** ${profile.email}
 - **Book a 30-minute call:** ${profile.consultationLink}
 - **Resume (PDF):** ${SITE_URL}${profile.resume}
