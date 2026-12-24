@@ -1,6 +1,7 @@
 [
   {
     "name": "Fahad Aziz",
+    "company": "PuppyDog.io",
     "designationAtTime": "Founder and CEO",
     "employerAtTime": "PuppyDog.io",
     "linkedin": "fahadaziz449",
@@ -13,6 +14,8 @@
   },
   {
     "name": "Terri O'Sullivan",
+    "company": "Productbox",
+    "project": "upptik-pb",
     "designationAtTime": "Co-founder",
     "employerAtTime": "Upptik",
     "linkedin": "terrisullivan",
@@ -25,6 +28,7 @@
   },
   {
     "name": "Pierce Gaynor",
+    "company": "PuppyDog.io",
     "designationAtTime": "Co-founder & Head of Product",
     "employerAtTime": "PuppyDog.io",
     "linkedin": "piercegaynor",
@@ -37,6 +41,7 @@
   },
   {
     "name": "Waleed Waseem",
+    "company": "Productbox",
     "designationAtTime": "Co-founder and CEO",
     "employerAtTime": "Productbox",
     "linkedin": "waleed-waseem-2b625270",
@@ -49,6 +54,8 @@
   },
   {
     "name": "Farqaleet Kirmani",
+    "company": "Productbox",
+    "project": "meraid-pb",
     "designationAtTime": "Co-founder",
     "employerAtTime": "meraID",
     "linkedin": "farqaleetkirmani",
@@ -61,6 +68,7 @@
   },
   {
     "name": "Saif Ullah Sajid",
+    "company": "Productbox",
     "designationAtTime": "Engineering Lead",
     "employerAtTime": "Productbox",
     "linkedin": "saifsajid99",

@@ -2,6 +2,7 @@
   {
     "id": "careportals",
     "name": "CarePortals",
+    "company": "Algorithm",
     "url": "https://www.portals.care/",
     "description": "Telehealth platform combining e-commerce, EHR and CRM for digital health brands",
     "industry": "Healthcare",
@@ -13,6 +14,7 @@
   {
     "id": "puppydog-pb",
     "name": "PuppyDog.io",
+    "company": "PuppyDog.io",
     "url": "https://www.puppydog.io",
     "description": "Turns a screen recording, URL or text into a narrated, personalized product video",
     "industry": "Sales tech",
@@ -47,6 +49,7 @@
   {
     "id": "meraid-pb",
     "name": "MeraID",
+    "company": "Productbox",
     "url": "https://www.meraid.pk",
     "description": "Pakistan's first mobile e-identity app, with passwordless login and digital signatures",
     "industry": "Digital identity",
@@ -59,6 +62,7 @@
   {
     "id": "upptik-pb",
     "name": "Upptik",
+    "company": "Productbox",
     "url": "https://upptik.com/",
     "description": "Connects Connecticut students and job seekers with local employers through video resumés",
     "industry": "Recruiting",
@@ -70,6 +74,7 @@
   {
     "id": "afterwokr-pb",
     "name": "Afterwork",
+    "company": "Productbox",
     "url": "https://goafterwork.com",
     "description": "An AI powered platform that helps companies plan events at scale",
     "industry": "Events",
@@ -107,6 +112,7 @@
     "logo": "mavencery",
     "id": "mavencery-pb",
     "name": "Mavencery",
+    "company": "Productbox",
     "url": "https://mavencery.com/",
     "description": "Grocery storefront app with digital coupons, price comparison and shoppable recipes",
     "industry": "E-commerce",

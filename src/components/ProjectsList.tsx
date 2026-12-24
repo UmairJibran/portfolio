@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import type { ProjectItem } from "@/types/project";
 import { writingLinkProps } from "@/lib/writing";
+import { roleAnchor } from "@/lib/experience";
 
 /**
  * Projects as rows in a listing: an index column, the logo, the detail, then
@@ -47,6 +48,14 @@ export function ProjectsList({ projects }: { projects: ProjectItem[] }) {
                 <h3 className="text-base font-semibold text-foreground transition-colors group-hover:text-link md:text-lg">
                   {project.name}
                 </h3>
+                {project.company && project.company !== project.name && (
+                  <Link
+                    href={`/#${roleAnchor(project.company)}`}
+                    className="font-mono text-xs text-faint transition-colors hover:text-link"
+                  >
+                    @ {project.company}
+                  </Link>
+                )}
                 {project.industry && (
                   <span className="rounded border border-edge/60 px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-wide text-faint">
                     {project.industry}

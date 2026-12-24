@@ -28,7 +28,14 @@ import profile from "@/data/profile.json";
 import testimonials from "@/data/testimonials.json";
 import hiring from "@/data/hiring.json";
 import { WRITING_URL, writingLinkProps } from "@/lib/writing";
-import { currentRole, roles, type Experience } from "@/lib/experience";
+import {
+  currentRole,
+  projectName,
+  relatedTo,
+  roleAnchor,
+  roles,
+  type Experience,
+} from "@/lib/experience";
 import type { Story } from "@/types/story";
 import type { ITestimonial } from "@/types/testimonial";
 
@@ -225,6 +232,19 @@ function duration(start: Date, end: Date) {
   return parts.join(" ") || "1 mo";
 }
 
+/** "4 projects · 4 references", or "" when nothing is linked to the role. */
+function relatedSummary(company: string) {
+  const { projects, testimonials } = relatedTo(company);
+  const count = (n: number, noun: string) =>
+    n ? `${n} ${noun}${n > 1 ? "s" : ""}` : null;
+  return [
+    count(projects.length, "project"),
+    count(testimonials.length, "reference"),
+  ]
+    .filter(Boolean)
+    .join(" · ");
+}
+
 /* One role, as a commit in a log: a node on the rail, the headline, and the
    summary. The whole row opens the detail dialog — on every breakpoint, which
    the previous alternating timeline only managed on desktop. */
@@ -233,14 +253,16 @@ function RoleRow({ role }: { role: Experience }) {
   const start = new Date(role.startDate);
   const end = role.endDate ? new Date(role.endDate) : new Date();
   const current = !role.endDate;
+  const related = relatedSummary(role.company);
 
   return (
     <>
       <button
         type="button"
+        id={roleAnchor(role.company)}
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
-        className="group relative block w-full pb-10 pl-8 text-left last:pb-0 md:pl-10"
+        className="group relative block w-full scroll-mt-28 pb-10 pl-8 text-left last:pb-0 md:pl-10"
       >
         {/* Rail node */}
         <span
@@ -296,8 +318,11 @@ function RoleRow({ role }: { role: Experience }) {
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
           {role.oneLine}
         </p>
-        <span className="mt-2 inline-block font-mono text-xs text-faint transition-colors group-hover:text-link">
-          show details →
+        <span className="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-faint">
+          {related && <span>{related}</span>}
+          <span className="transition-colors group-hover:text-link">
+            show details →
+          </span>
         </span>
       </button>
 
@@ -334,9 +359,23 @@ function testimonialLinks(testimonial: ITestimonial) {
 /* A static masonry-ish grid rather than the old timed carousel: every quote is
    readable at once, in the HTML, with no rotation to wait through. */
 function TestimonialCard({ testimonial }: { testimonial: ITestimonial }) {
+  const project = projectName(testimonial.project);
+
   return (
     <figure className="panel panel-hover flex h-full flex-col p-6">
-      <Quote className="mb-4 h-5 w-5 shrink-0 text-brand/70" aria-hidden />
+      <div className="mb-4 flex items-center justify-between gap-3">
+        <Quote className="h-5 w-5 shrink-0 text-brand/70" aria-hidden />
+        {/* Clients only: for colleagues the caption already names the company. */}
+        {project && (
+          <Link
+            href={`#${roleAnchor(testimonial.company)}`}
+            className="font-mono text-xs text-faint transition-colors hover:text-link"
+          >
+            <span className="sr-only">Worked together on </span>
+            {project} @ {testimonial.company}
+          </Link>
+        )}
+      </div>
       <blockquote className="flex-1 text-sm leading-relaxed text-foreground/85">
         {testimonial.testimonial}
       </blockquote>
@@ -352,7 +391,7 @@ function TestimonialCard({ testimonial }: { testimonial: ITestimonial }) {
           <div className="truncate text-sm font-medium text-foreground">
             {testimonial.name}
           </div>
-          <div className="truncate font-mono text-xs text-faint">
+          <div className="font-mono text-xs text-faint">
             {testimonial.designationAtTime}
             {testimonial.employerAtTime
               ? ` · ${testimonial.employerAtTime}`
@@ -457,7 +496,7 @@ export function HomeContent({ stories }: { stories: Story[] }) {
             </>
           }
         />
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {testimonials.map((testimonial) => (
             <TestimonialCard key={testimonial.name} testimonial={testimonial} />
           ))}
