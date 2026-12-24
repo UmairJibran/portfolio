@@ -152,7 +152,7 @@ export function Terminal({
           <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
         </span>
-        <span className="flex-1 truncate text-center font-mono text-[11px] text-faint">
+        <span className="flex-1 truncate text-center font-mono text-xs text-faint">
           {title}
         </span>
         {/* Balances the traffic lights so the title stays optically centred. */}

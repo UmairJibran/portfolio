@@ -162,7 +162,7 @@ function Hero() {
       <dl className="mt-14 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-border pt-8 md:grid-cols-4">
         {STATS.map((stat) => (
           <div key={stat.label}>
-            <dt className="mb-1 font-mono text-[11px] uppercase tracking-wider text-faint">
+            <dt className="mb-1 font-mono text-xs uppercase tracking-wider text-faint">
               {stat.label}
             </dt>
             <dd className="font-mono text-2xl font-medium text-brand md:text-3xl">
@@ -279,24 +279,24 @@ function RoleRow({ role }: { role: Experience }) {
             {role.company}
           </span>
           {role.industry && (
-            <span className="rounded border border-edge/60 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wide text-faint">
+            <span className="rounded border border-edge/60 px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-wide text-faint">
               {role.industry}
             </span>
           )}
           {role.volunteer && (
-            <span className="rounded border border-info/40 bg-info/10 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wide text-info">
+            <span className="rounded border border-info/40 bg-info/10 px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-wide text-info">
               volunteer
             </span>
           )}
         </div>
-        <div className="mt-2 font-mono text-[11px] text-faint">
+        <div className="mt-2 font-mono text-xs text-faint">
           {monthYear(start)} — {current ? "present" : monthYear(end)} ·{" "}
           {duration(start, end)}
         </div>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
           {role.oneLine}
         </p>
-        <span className="mt-2 inline-block font-mono text-[11px] text-faint transition-colors group-hover:text-link">
+        <span className="mt-2 inline-block font-mono text-xs text-faint transition-colors group-hover:text-link">
           show details →
         </span>
       </button>
@@ -352,7 +352,7 @@ function TestimonialCard({ testimonial }: { testimonial: ITestimonial }) {
           <div className="truncate text-sm font-medium text-foreground">
             {testimonial.name}
           </div>
-          <div className="truncate font-mono text-[11px] text-faint">
+          <div className="truncate font-mono text-xs text-faint">
             {testimonial.designationAtTime}
             {testimonial.employerAtTime
               ? ` · ${testimonial.employerAtTime}`

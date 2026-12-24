@@ -3,11 +3,11 @@
     "company": "Algorithm",
     "website": "https://www.algorithm.bz",
     "position": "Senior Software Engineer",
-    "industry": "Healthcare",
+    "industry": "Software services",
     "startDate": "2026-11-23",
     "endDate": null,
-    "oneLine": "Contributing to a telehealth product, with a focus on scalable systems and AI-assisted engineering.",
-    "focus": "telehealth product",
+    "oneLine": "Contributing to CarePortals, a telehealth platform, with a focus on scalable systems and AI-assisted engineering.",
+    "focus": "telehealth platform, CarePortals",
     "bullets": [
       "Working AI-assisted engineering into the day-to-day development workflow.",
       "Taking vague or half-finished product requirements and turning them into software that holds up in production."

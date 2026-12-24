@@ -11,7 +11,7 @@ type Props = {
 
 function StoryKind({ type }: { type: Story["type"] }) {
   return (
-    <span className="rounded border border-brand/30 bg-brand/5 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wide text-brand">
+    <span className="rounded border border-brand/30 bg-brand/5 px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-wide text-brand">
       {type === "blog" ? "post" : "case study"}
     </span>
   );
@@ -34,7 +34,7 @@ export function RecentWriting({ story, compact = false }: Props) {
         <div className="min-w-0">
           <div className="mb-1.5 flex items-center gap-2">
             <StoryKind type={story.type} />
-            <span className="font-mono text-[11px] text-faint">
+            <span className="font-mono text-xs text-faint">
               {formattedDate}
             </span>
           </div>
@@ -71,7 +71,7 @@ export function RecentWriting({ story, compact = false }: Props) {
       <p className="mb-4 text-sm leading-relaxed text-muted-foreground">
         {story.excerpt}
       </p>
-      <div className="flex items-center gap-2 font-mono text-[11px] text-faint">
+      <div className="flex items-center gap-2 font-mono text-xs text-faint">
         <Calendar className="h-3.5 w-3.5" aria-hidden />
         {formattedDate}
       </div>
