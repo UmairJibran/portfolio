@@ -27,7 +27,8 @@
       "Led hybrid AWS→GCP migration of the AI compute layer, cutting infrastructure cost by 36%.",
       "Grew backend test coverage from 0 to ~75% incrementally, enabling a release cadence shift from every 2 weeks to daily.",
       "Shipped CRM and tooling integrations (HubSpot, Salesforce, SmartLead, Slack slash command) feeding the personalization pipeline.",
-      "Introduced Cloud Run streaming pattern for long-running GPU inference — true scale-to-zero, per-request GPU pricing, API server never blocked."
+      "Introduced Cloud Run streaming pattern for long-running GPU inference — true scale-to-zero, per-request GPU pricing, API server never blocked.",
+      "Led SOC2 Type I as primary technical owner, designing the logging, access, and encryption controls."
     ],
     "volunteer": false
   },
@@ -52,13 +53,13 @@
     "industry": "Software services",
     "startDate": "2021-05-03",
     "endDate": "2025-06-15",
-    "oneLine": "Full-stack engineer at Productbox driving backend architecture and scalable applications.",
+    "oneLine": "One of the first 10 hires; went from full-stack work to leading backend, infrastructure, and two engineering teams.",
     "bullets": [
-      "Led backend architecture and scaling using Node.js and Serverless.",
-      "Built secure, high-performance REST APIs and full-stack features.",
-      "Improved app robustness and scalability with Node, React, Serverless, and AlpineJS.",
-      "Coordinated cross-functional teams and delivered products using Agile.",
-      "Worked across MySQL, Express, Firebase Auth, OpenCV, Flutter, and Git workflows."
+      "Led two engineering teams (3 and 4 engineers) and rescued a stalled project.",
+      "Wrote the complete Terraform infrastructure and a Docker and Kubernetes pipeline that cut release time by 75% and enabled 20+ production deploys a week.",
+      "Proposed and built an AWS event-driven architecture (SQS, EventBridge, Lambda) handling 1,000+ daily transactions with 25% faster processing.",
+      "Optimized database schemas and queries, cutting API response times by over 60%.",
+      "Engineered meraID, a web and mobile identity app with end-to-end encryption and facial recognition."
     ],
     "volunteer": false
   },
