@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, BookOpen } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { CaseStudyLinks } from "@/components/CaseStudyLinks";
 import {
   Dialog,
   DialogContent,
@@ -10,7 +11,6 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { projectName, relatedTo, type Experience } from "@/lib/experience";
-import { writingLinkProps } from "@/lib/writing";
 
 function RelatedHeading({ children }: { children: React.ReactNode }) {
   return (
@@ -67,20 +67,10 @@ function RelatedWork({ company }: { company: string }) {
                     {project.description}
                   </p>
                   {project.caseStudies && (
-                    <div className="mt-2 flex flex-wrap gap-2">
-                      {project.caseStudies.map((study) => (
-                        <Link
-                          key={study.url}
-                          href={study.url}
-                          {...writingLinkProps}
-                          aria-label={`${study.label} case study (opens in a new tab)`}
-                          className="inline-flex items-center gap-1.5 rounded-md border border-brand/30 bg-brand/5 px-2 py-1 font-mono text-xs text-link transition-colors hover:border-brand/60 hover:bg-brand/10"
-                        >
-                          <BookOpen className="h-3.5 w-3.5" aria-hidden />
-                          {study.label}
-                        </Link>
-                      ))}
-                    </div>
+                    <CaseStudyLinks
+                      caseStudies={project.caseStudies}
+                      className="mt-2"
+                    />
                   )}
                 </div>
               </li>

@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import type { ProjectItem } from "@/types/project";
 import { writingLinkProps } from "@/lib/writing";
+import { CaseStudyLinks } from "@/components/CaseStudyLinks";
 import { roleAnchor } from "@/lib/experience";
 
 /**
@@ -87,6 +88,12 @@ export function ProjectsList({ projects }: { projects: ProjectItem[] }) {
                     </span>
                   ))}
                 </div>
+              )}
+              {project.caseStudies && (
+                <CaseStudyLinks
+                  caseStudies={project.caseStudies}
+                  className="mt-3 sm:hidden"
+                />
               )}
             </div>
 
