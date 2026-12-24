@@ -11,6 +11,11 @@
       "icon": "GitHub"
     },
     {
+      "name": "LinkedIn",
+      "link": "https://www.linkedin.com/in/umairjibran",
+      "icon": "Linkedin"
+    },
+    {
       "name": "Email",
       "link": "mailto:me@umairjibran.com",
       "icon": "Mail"
