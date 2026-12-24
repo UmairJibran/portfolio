@@ -21,6 +21,7 @@ import { SkillsSection } from "@/components/SkillsSection";
 import { IntegrationsSection } from "@/components/IntegrationsSection";
 import { WorkingTogether } from "@/components/WorkingTogether";
 import { ContributionGraph } from "@/components/ContributionGraph";
+import { BackgroundSection } from "@/components/BackgroundSection";
 import { RecentWriting } from "@/components/RecentWriting";
 import { Terminal, type TerminalLine } from "@/components/Terminal";
 import { SectionHeading, Em } from "@/components/SectionHeading";
@@ -485,6 +486,10 @@ export function HomeContent({ stories }: { stories: Story[] }) {
 
       <section className="mx-auto max-w-6xl px-6 py-14">
         <ContributionGraph username="umairjibran" />
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 py-14">
+        <BackgroundSection />
       </section>
 
       <section className="mx-auto max-w-6xl px-6 py-14">

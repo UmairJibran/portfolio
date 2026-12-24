@@ -4,6 +4,7 @@ import skills from "@/data/skills.json";
 import integrations from "@/data/integrations.json";
 import portfolio from "@/data/portfolio.json";
 import testimonials from "@/data/testimonials.json";
+import background from "@/data/background.json";
 import { WRITING_URL } from "@/lib/writing";
 import { fetchStories, STORIES_REVALIDATE } from "@/lib/stories";
 import { SITE_URL } from "@/lib/structuredData";
@@ -79,6 +80,24 @@ function projects(): string {
       }
       return parts.join(" ");
     }),
+    "",
+  ].join("\n");
+}
+
+function backgroundSection(): string {
+  return [
+    "## Education",
+    "",
+    ...background.education.map(
+      (entry) => `- **${entry.title}** — ${entry.issuer} (${entry.date})`,
+    ),
+    "",
+    "## Open source",
+    "",
+    ...background.openSource.map(
+      (entry) =>
+        `- **${entry.name}** — ${entry.role}. ${entry.description}. ${entry.url}`,
+    ),
     "",
   ].join("\n");
 }
@@ -179,6 +198,7 @@ Integration work is a recurring theme in his roles: CRM and GTM tools (HubSpot, 
 
 ${workHistory()}
 ${projects()}
+${backgroundSection()}
 ${writingSection}
 ${references()}
 ${faq()}

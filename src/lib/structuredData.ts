@@ -14,6 +14,7 @@ import integrations from "@/data/integrations.json";
 import hiring from "@/data/hiring.json";
 import testimonials from "@/data/testimonials.json";
 import portfolio from "@/data/portfolio.json";
+import background from "@/data/background.json";
 import { WRITING_URL } from "@/lib/writing";
 import { currentRole, roles } from "@/lib/experience";
 import type { ProjectItem } from "@/types/project";
@@ -101,6 +102,19 @@ export function personNode() {
       .map((s) => s.link)
       .concat(WRITING_URL),
     knowsAbout: expertise,
+    alumniOf: background.education
+      .filter((entry) => entry.kind === "degree")
+      .map((entry) => ({
+        "@type": "CollegeOrUniversity",
+        name: entry.issuer,
+        ...(entry.url ? { url: entry.url } : {}),
+      })),
+    hasCredential: background.education.map((entry) => ({
+      "@type": "EducationalOccupationalCredential",
+      name: entry.title,
+      credentialCategory: entry.kind,
+      recognizedBy: organization(entry.issuer, entry.url),
+    })),
     worksFor: currentRole
       ? organization(currentRole.company, currentRole.website)
       : undefined,
