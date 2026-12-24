@@ -47,6 +47,18 @@
     "volunteer": true
   },
   {
+    "company": "Luminary Consulting",
+    "position": "Backend Consultant",
+    "startDate": "2024-05",
+    "endDate": "2024-09",
+    "oneLine": "Remote consulting on the backend of an S3-backed, Google Drive-style data management system.",
+    "bullets": [
+      "Parallelized controllers, cutting API response times by over 50%.",
+      "Extracted critical services into microservices, reducing system latency by 30%."
+    ],
+    "volunteer": false
+  },
+  {
     "company": "Productbox",
     "website": "https://www.productbox.dev",
     "position": "Full stack engineer",

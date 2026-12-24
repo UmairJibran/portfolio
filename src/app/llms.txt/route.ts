@@ -52,7 +52,7 @@ function workHistory(): string {
     "",
     ...roles.flatMap((role) => [
       `### ${role.position} — ${role.company}${role.volunteer ? " (volunteer)" : ""}`,
-      `${monthYear(role.startDate)} – ${role.endDate ? monthYear(role.endDate) : "present"} · ${role.website}${role.industry ? ` · Industry: ${role.industry}` : ""}`,
+      `${monthYear(role.startDate)} – ${role.endDate ? monthYear(role.endDate) : "present"}${role.website ? ` · ${role.website}` : ""}${role.industry ? ` · Industry: ${role.industry}` : ""}`,
       "",
       role.oneLine,
       "",

@@ -224,13 +224,17 @@ function FeaturedCaseStudy({ study }: { study: Story }) {
 }
 
 function monthYear(date: Date) {
-  return date.toLocaleDateString("en-US", { month: "short", year: "numeric" });
+  return date.toLocaleDateString("en-US", {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
 }
 
 function duration(start: Date, end: Date) {
   const months =
-    (end.getFullYear() - start.getFullYear()) * 12 +
-    (end.getMonth() - start.getMonth());
+    (end.getUTCFullYear() - start.getUTCFullYear()) * 12 +
+    (end.getUTCMonth() - start.getUTCMonth());
   const years = Math.floor(months / 12);
   const rest = months % 12;
   const parts = [];

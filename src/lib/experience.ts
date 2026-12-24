@@ -6,7 +6,7 @@ import type { ITestimonial } from "@/types/testimonial";
 
 export type Experience = {
   company: string;
-  website: string;
+  website?: string;
   position: string;
   industry?: string;
   startDate: string;
