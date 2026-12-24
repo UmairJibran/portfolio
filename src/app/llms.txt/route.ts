@@ -68,6 +68,8 @@ function projects(): string {
     "",
     ...(portfolio as ProjectItem[]).map((project) => {
       const parts = [`- **${project.name}** — ${project.description}`];
+      if (project.acquiredBy)
+        parts.push(`(acquired by ${project.acquiredBy}).`);
       if (project.industry) parts.push(`Industry: ${project.industry}.`);
       if (project.tech?.length)
         parts.push(`Stack: ${project.tech.join(", ")}.`);

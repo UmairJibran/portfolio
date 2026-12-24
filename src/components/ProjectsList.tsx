@@ -68,6 +68,11 @@ export function ProjectsList({ projects }: { projects: ProjectItem[] }) {
                     featured
                   </span>
                 )}
+                {project.acquiredBy && (
+                  <span className="rounded border border-info/40 bg-info/10 px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-wide text-info">
+                    acquired by {project.acquiredBy}
+                  </span>
+                )}
                 {!project.url && !project.source && (
                   <span className="rounded border border-edge/60 px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-wide text-faint">
                     private

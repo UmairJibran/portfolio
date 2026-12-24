@@ -65,6 +65,8 @@ function RelatedWork({ company }: { company: string }) {
                   )}
                   <p className="text-sm text-muted-foreground">
                     {project.description}
+                    {project.acquiredBy &&
+                      `. Acquired by ${project.acquiredBy}.`}
                   </p>
                   {project.caseStudies && (
                     <CaseStudyLinks

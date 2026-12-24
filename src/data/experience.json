@@ -59,7 +59,8 @@
       "Wrote the complete Terraform infrastructure and a Docker and Kubernetes pipeline that cut release time by 75% and enabled 20+ production deploys a week.",
       "Proposed and built an AWS event-driven architecture (SQS, EventBridge, Lambda) handling 1,000+ daily transactions with 25% faster processing.",
       "Optimized database schemas and queries, cutting API response times by over 60%.",
-      "Engineered meraID, a web and mobile identity app with end-to-end encryption and facial recognition."
+      "Engineered meraID, a web and mobile identity app with end-to-end encryption and facial recognition.",
+      "Helped build Afterwork, an AI event-planning platform that Eventbook acquired in 2025."
     ],
     "volunteer": false
   },
