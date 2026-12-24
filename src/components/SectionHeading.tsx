@@ -14,7 +14,7 @@ export function SectionHeading({
   className,
 }: {
   /** Shown after a green `$`, e.g. "ls ./integrations". */
-  command: string;
+  command: React.ReactNode;
   title: React.ReactNode;
   description?: React.ReactNode;
   as?: "h1" | "h2";
