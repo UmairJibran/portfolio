@@ -1,0 +1,38 @@
+{
+  "education": [
+    {
+      "title": "BS Computer Science",
+      "issuer": "City University of Science and Information Technology, Peshawar",
+      "url": "https://cityuniversity.edu.pk",
+      "date": "Sep 2017 – Nov 2021",
+      "kind": "degree"
+    },
+    {
+      "title": "GitHub Foundations",
+      "issuer": "GitHub",
+      "url": null,
+      "date": "Nov 2024",
+      "kind": "certification"
+    }
+  ],
+  "openSource": [
+    {
+      "name": "Faker.js",
+      "role": "Top 15 contributor",
+      "description": "The standard fake-data library for JavaScript, with 25M+ npm downloads a week",
+      "url": "https://github.com/faker-js/faker"
+    },
+    {
+      "name": "Serverless Examples",
+      "role": "Contributor",
+      "description": "The Serverless Framework's official example collection, with 11k+ GitHub stars",
+      "url": "https://github.com/serverless/examples"
+    },
+    {
+      "name": "Waltzes",
+      "role": "Author",
+      "description": "Generates tailored resumés and cover letters for a job posting with AI",
+      "url": "https://github.com/umairjibran/waltzes"
+    }
+  ]
+}

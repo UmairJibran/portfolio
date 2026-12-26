@@ -69,7 +69,7 @@ export default function ProjectsPage() {
                   Things I&apos;ve <Em>shipped</Em>
                 </>
               }
-              description="Product work, open-source tools, and a few non-profit builds — with the stack behind each one and links to the source or the live site where they exist."
+              description="Product work, open-source tools, and a non-profit site — with the stack behind each one and links to the source or the live site where they exist."
             />
           </div>
           <Terminal title="~/projects — zsh" lines={intro} />

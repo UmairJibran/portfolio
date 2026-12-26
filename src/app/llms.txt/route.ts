@@ -4,6 +4,7 @@ import skills from "@/data/skills.json";
 import integrations from "@/data/integrations.json";
 import portfolio from "@/data/portfolio.json";
 import testimonials from "@/data/testimonials.json";
+import background from "@/data/background.json";
 import { WRITING_URL } from "@/lib/writing";
 import { fetchStories, STORIES_REVALIDATE } from "@/lib/stories";
 import { SITE_URL } from "@/lib/structuredData";
@@ -51,7 +52,7 @@ function workHistory(): string {
     "",
     ...roles.flatMap((role) => [
       `### ${role.position} — ${role.company}${role.volunteer ? " (volunteer)" : ""}`,
-      `${monthYear(role.startDate)} – ${role.endDate ? monthYear(role.endDate) : "present"} · ${role.website}${role.industry ? ` · Industry: ${role.industry}` : ""}`,
+      `${monthYear(role.startDate)} – ${role.endDate ? monthYear(role.endDate) : "present"}${role.website ? ` · ${role.website}` : ""}${role.industry ? ` · Industry: ${role.industry}` : ""}`,
       "",
       role.oneLine,
       "",
@@ -67,6 +68,8 @@ function projects(): string {
     "",
     ...(portfolio as ProjectItem[]).map((project) => {
       const parts = [`- **${project.name}** — ${project.description}`];
+      if (project.acquiredBy)
+        parts.push(`(acquired by ${project.acquiredBy}).`);
       if (project.industry) parts.push(`Industry: ${project.industry}.`);
       if (project.tech?.length)
         parts.push(`Stack: ${project.tech.join(", ")}.`);
@@ -79,6 +82,24 @@ function projects(): string {
       }
       return parts.join(" ");
     }),
+    "",
+  ].join("\n");
+}
+
+function backgroundSection(): string {
+  return [
+    "## Education",
+    "",
+    ...background.education.map(
+      (entry) => `- **${entry.title}** — ${entry.issuer} (${entry.date})`,
+    ),
+    "",
+    "## Open source",
+    "",
+    ...background.openSource.map(
+      (entry) =>
+        `- **${entry.name}** — ${entry.role}. ${entry.description}. ${entry.url}`,
+    ),
     "",
   ].join("\n");
 }
@@ -151,7 +172,7 @@ ${currentRole ? `- **Current role:** ${currentRole.position} at ${currentRole.co
 - **Industries worked in:** ${industries.join(", ")}
 - **Roles that fit:** ${hiring.titles.join(", ")}
 - **Based in:** ${hiring.base.city}, ${hiring.base.region}, Pakistan (${hiring.base.timezone}) — full-day overlap with Europe, morning overlap with North America
-- **Will work from / relocate to:** ${hiring.preferredRegions.join(", ")}
+- **Open to:** full-time remote work, or relocating to ${hiring.relocationRegions.join(" or ")}
 - **Email:** ${profile.email}
 - **Book a 30-minute call:** ${profile.consultationLink}
 - **Resume (PDF):** ${SITE_URL}${profile.resume}
@@ -167,8 +188,8 @@ ${currentRole ? `- **Current role:** ${currentRole.position} at ${currentRole.co
 
 - **Owns the whole stack in production.** Was the sole backend, DevOps, and AI/ML engineer on a live product at PuppyDog.io, while also managing two frontend engineers and a QA engineer — the breadth of a team lead with the hands-on depth of a senior IC.
 - **Scale with evidence.** Designed the mass personalization engine that took PuppyDog.io from 10 to 10,000+ prospects per job, unattended.
-- **Cost engineering that holds up.** A hybrid AWS-to-GCP migration of the AI compute layer cut infrastructure cost 36%; a media-pipeline redesign cut monthly infra cost by roughly 80% across 11 independent services, with only one needing a GPU.
-- **Raises engineering standards, not just features.** Took backend test coverage from 0 to about 75% incrementally (~1.2k tests) and shifted the release cadence from every two weeks to daily.
+- **Cost engineering that holds up.** A hybrid AWS-to-GCP migration of the AI compute layer cut infrastructure cost 36%; separately, splitting one tightly coupled media pipeline into 11 independent services, only one of which needs a GPU, cut monthly infrastructure cost by roughly 80%. That redesign shipped with about 1,200 tests.
+- **Raises engineering standards, not just features.** Took backend test coverage from 0 to about 75% incrementally and shifted the release cadence from every two weeks to daily.
 - **Knows the modern GPU/serverless tradeoffs.** Introduced a Cloud Run streaming pattern for long-running GPU inference: true scale-to-zero, per-request GPU pricing, and an API server that never blocks.
 - **Integration work is a core strength, not an afterthought.** CRMs, automation platforms, messaging, and developer platforms — including the unglamorous parts: signature verification, idempotency, replay handling, and rate-limit backoff.
 - **Writes it all down.** Public, detailed case studies on the architecture decisions and what they cost.
@@ -179,6 +200,7 @@ Integration work is a recurring theme in his roles: CRM and GTM tools (HubSpot, 
 
 ${workHistory()}
 ${projects()}
+${backgroundSection()}
 ${writingSection}
 ${references()}
 ${faq()}

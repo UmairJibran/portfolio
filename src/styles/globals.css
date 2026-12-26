@@ -31,7 +31,7 @@
     --edge: 55 65 81; /* gray-700 — stronger borders (outlines, buttons) */
     --input: 31 36 44;
     --ring: 74 222 128;
-    --faint: 113 122 136; /* timestamps, footnotes */
+    --faint: 138 147 161; /* timestamps, footnotes — clears WCAG AA on page and cards */
     --brand: 74 222 128; /* green-400 — accent surfaces and borders */
     --brand-foreground: 11 13 16;
     --link: 74 222 128;

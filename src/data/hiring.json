@@ -16,7 +16,7 @@
     "country": "PK",
     "timezone": "UTC+5"
   },
-  "preferredRegions": ["Europe", "North America", "Remote"],
+  "relocationRegions": ["Europe", "North America"],
   "faq": [
     {
       "question": "Is Umair Jibran available for hire?",
@@ -24,11 +24,11 @@
     },
     {
       "question": "Where is he based, and does remote work actually overlap?",
-      "answer": "He works from Peshawar, Pakistan (UTC+5). That is a full working-day overlap with European teams and a solid morning overlap with North America, and he has shipped production work on distributed teams for the last four years."
+      "answer": "He works from Peshawar, Pakistan (UTC+5). That is a full working-day overlap with European teams and a solid morning overlap with North America, and he has more than five years of production experience, including remote work on distributed teams."
     },
     {
       "question": "What does he actually build?",
-      "answer": "Backend systems and the infrastructure under them: Node.js and Python services, event-driven and serverless architectures on AWS and GCP, observability with Datadog, and agentic LLM workflows. He is currently a Senior Software Engineer at Algorithm, working on a telehealth product; before that he was the sole backend, DevOps, and AI/ML engineer at PuppyDog.io, where he also managed two frontend engineers and a QA engineer."
+      "answer": "Backend systems and the infrastructure under them: Node.js and Python services, event-driven and serverless architectures on AWS and GCP, observability with Datadog, and agentic LLM workflows. He is currently a Senior Software Engineer at Algorithm, a software services company, working on CarePortals, a telehealth platform; before that he was the sole backend, DevOps, and AI/ML engineer at PuppyDog.io, where he also managed two frontend engineers and a QA engineer."
     },
     {
       "question": "Which integrations has he shipped?",
@@ -36,7 +36,7 @@
     },
     {
       "question": "What has he measurably delivered?",
-      "answer": "He built a mass personalization engine that scaled from 10 to 10,000+ prospects per job unattended, led a hybrid AWS to GCP migration that cut infrastructure cost by 36%, redesigned a media pipeline down to 11 independent services and roughly 80% lower monthly infra cost, and took backend test coverage from 0 to about 75% — which moved releases from fortnightly to daily."
+      "answer": "He built a mass personalization engine that scaled from 10 to 10,000+ prospects per job unattended, moved the AI compute layer from AWS to GCP for a 36% infrastructure saving, split one tightly coupled media pipeline into 11 independent services for a separate saving of roughly 80% on monthly infrastructure cost, and took backend test coverage from 0 to about 75% — which moved releases from fortnightly to daily."
     },
     {
       "question": "How should a recruiter or hiring manager start?",

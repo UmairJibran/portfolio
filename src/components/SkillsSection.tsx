@@ -15,7 +15,7 @@ export function SkillsSection() {
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {skills.map((group) => (
           <div key={group.category} className="panel panel-hover p-5">
-            <div className="mb-3 font-mono text-[11px] uppercase tracking-wider text-brand">
+            <div className="mb-3 font-mono text-xs uppercase tracking-wider text-brand">
               {group.category}
             </div>
             <div className="flex flex-wrap gap-2">

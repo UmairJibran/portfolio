@@ -3,11 +3,11 @@
     "company": "Algorithm",
     "website": "https://www.algorithm.bz",
     "position": "Senior Software Engineer",
-    "industry": "Healthcare",
+    "industry": "Software services",
     "startDate": "2026-11-23",
     "endDate": null,
-    "oneLine": "Contributing to a telehealth product, with a focus on scalable systems and AI-assisted engineering.",
-    "focus": "telehealth product",
+    "oneLine": "Contributing to CarePortals, a telehealth platform, with a focus on scalable systems and AI-assisted engineering.",
+    "focus": "telehealth platform, CarePortals",
     "bullets": [
       "Working AI-assisted engineering into the day-to-day development workflow.",
       "Taking vague or half-finished product requirements and turning them into software that holds up in production."
@@ -26,8 +26,9 @@
       "Designed and built the mass personalization engine — the product's core differentiator — scaling from 10 to 10,000+ prospects per job, unattended.",
       "Led hybrid AWS→GCP migration of the AI compute layer, cutting infrastructure cost by 36%.",
       "Grew backend test coverage from 0 to ~75% incrementally, enabling a release cadence shift from every 2 weeks to daily.",
-      "Shipped CRM and tooling integrations (HubSpot, Salesforce, SmartLead, Slack slash command) feeding the personalization pipeline.",
-      "Introduced Cloud Run streaming pattern for long-running GPU inference — true scale-to-zero, per-request GPU pricing, API server never blocked."
+      "Shipped CRM, automation, and workspace integrations: HubSpot, Salesforce, Clay, SmartLead, n8n, Google services, and a Slack slash command.",
+      "Introduced Cloud Run streaming pattern for long-running GPU inference — true scale-to-zero, per-request GPU pricing, API server never blocked.",
+      "Led SOC2 Type I as primary technical owner, designing the logging, access, and encryption controls."
     ],
     "volunteer": false
   },
@@ -40,25 +41,38 @@
     "endDate": "2026-08-31",
     "oneLine": "Corporate board advisor bringing industry perspective to modernize curriculum and strategy.",
     "bullets": [
-      "Partnered with industry leaders to provide strategic guidance to IMSciences.",
+      "Partnered with industry leaders to provide strategic guidance to IM Sciences.",
       "Revamped curriculum to align graduate skills with market needs and employer expectations."
     ],
     "volunteer": true
   },
   {
+    "company": "Luminary Consulting",
+    "position": "Backend Consultant",
+    "startDate": "2024-05",
+    "endDate": "2024-09",
+    "oneLine": "Remote consulting on the backend of an S3-backed, Google Drive-style data management system.",
+    "bullets": [
+      "Parallelized controllers, cutting API response times by over 50%.",
+      "Extracted critical services into microservices, reducing system latency by 30%."
+    ],
+    "volunteer": false
+  },
+  {
     "company": "Productbox",
     "website": "https://www.productbox.dev",
-    "position": "Full stack engineer",
+    "position": "Full Stack Engineer",
     "industry": "Software services",
     "startDate": "2021-05-03",
     "endDate": "2025-06-15",
-    "oneLine": "Full-stack engineer at Productbox driving backend architecture and scalable applications.",
+    "oneLine": "One of the first 10 hires; went from full-stack work to leading backend, infrastructure, and two engineering teams.",
     "bullets": [
-      "Led backend architecture and scaling using Node.js and Serverless.",
-      "Built secure, high-performance REST APIs and full-stack features.",
-      "Improved app robustness and scalability with Node, React, Serverless, and AlpineJS.",
-      "Coordinated cross-functional teams and delivered products using Agile.",
-      "Worked across MySQL, Express, Firebase Auth, OpenCV, Flutter, and Git workflows."
+      "Led two engineering teams (3 and 4 engineers) and rescued a stalled project.",
+      "Wrote the complete Terraform infrastructure and a Docker and Kubernetes pipeline that cut release time by 75% and enabled 20+ production deploys a week.",
+      "Proposed and built an AWS event-driven architecture (SQS, EventBridge, Lambda) handling 1,000+ daily transactions with 25% faster processing.",
+      "Optimized database schemas and queries, cutting API response times by over 60%.",
+      "Engineered meraID, a web and mobile identity app with end-to-end encryption and facial recognition.",
+      "Helped build Afterwork, an AI event-planning platform that Eventbook acquired in 2025."
     ],
     "volunteer": false
   },

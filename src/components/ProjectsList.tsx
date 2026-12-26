@@ -9,6 +9,8 @@ import {
 } from "lucide-react";
 import type { ProjectItem } from "@/types/project";
 import { writingLinkProps } from "@/lib/writing";
+import { CaseStudyLinks } from "@/components/CaseStudyLinks";
+import { roleAnchor } from "@/lib/experience";
 
 /**
  * Projects as rows in a listing: an index column, the logo, the detail, then
@@ -47,24 +49,37 @@ export function ProjectsList({ projects }: { projects: ProjectItem[] }) {
                 <h3 className="text-base font-semibold text-foreground transition-colors group-hover:text-link md:text-lg">
                   {project.name}
                 </h3>
+                {project.company && project.company !== project.name && (
+                  <Link
+                    href={`/#${roleAnchor(project.company)}`}
+                    className="font-mono text-xs text-faint transition-colors hover:text-link"
+                  >
+                    @ {project.company}
+                  </Link>
+                )}
                 {project.industry && (
-                  <span className="rounded border border-edge/60 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wide text-faint">
+                  <span className="rounded border border-edge/60 px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-wide text-faint">
                     {project.industry}
                   </span>
                 )}
                 {project.featured && (
-                  <span className="inline-flex items-center gap-1 rounded border border-brand/30 bg-brand/5 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wide text-brand">
+                  <span className="inline-flex items-center gap-1 rounded border border-brand/30 bg-brand/5 px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-wide text-brand">
                     <Star className="h-2.5 w-2.5" aria-hidden />
                     featured
                   </span>
                 )}
+                {project.acquiredBy && (
+                  <span className="rounded border border-info/40 bg-info/10 px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-wide text-info">
+                    acquired by {project.acquiredBy}
+                  </span>
+                )}
                 {!project.url && !project.source && (
-                  <span className="rounded border border-edge/60 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wide text-faint">
+                  <span className="rounded border border-edge/60 px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-wide text-faint">
                     private
                   </span>
                 )}
               </div>
-              <p className="mb-2 line-clamp-2 text-sm text-muted-foreground">
+              <p className="mb-2 text-sm text-muted-foreground">
                 {project.description}
               </p>
               {project.tech && (
@@ -72,12 +87,18 @@ export function ProjectsList({ projects }: { projects: ProjectItem[] }) {
                   {project.tech.map((t) => (
                     <span
                       key={t}
-                      className="inline-flex items-center rounded bg-secondary/60 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground ring-1 ring-inset ring-edge/40"
+                      className="inline-flex items-center rounded bg-secondary/60 px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground ring-1 ring-inset ring-edge/40"
                     >
                       {t}
                     </span>
                   ))}
                 </div>
+              )}
+              {project.caseStudies && (
+                <CaseStudyLinks
+                  caseStudies={project.caseStudies}
+                  className="mt-3 sm:hidden"
+                />
               )}
             </div>
 

@@ -1,13 +1,124 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { CaseStudyLinks } from "@/components/CaseStudyLinks";
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import type { Experience } from "@/lib/experience";
+import { projectName, relatedTo, type Experience } from "@/lib/experience";
+
+function RelatedHeading({ children }: { children: React.ReactNode }) {
+  return (
+    <h3 className="mb-3 font-mono text-xs uppercase tracking-wider text-brand">
+      {children}
+    </h3>
+  );
+}
+
+/* Everything else on the site that came out of this role. */
+function RelatedWork({ company }: { company: string }) {
+  const { projects, testimonials } = relatedTo(company);
+
+  return (
+    <>
+      {projects.length > 0 && (
+        <section className="mt-8 border-t border-border pt-6">
+          <RelatedHeading>
+            {projects.length > 1 ? "Projects" : "Project"}
+          </RelatedHeading>
+          <ul className="space-y-4">
+            {projects.map((project) => (
+              <li key={project.id} className="flex items-start gap-3">
+                <span className="logo-tile h-10 w-10">
+                  <Image
+                    src={`/assets/logos/${project.logo}.webp`}
+                    alt=""
+                    width={40}
+                    height={40}
+                    className="h-full w-full object-contain p-1"
+                  />
+                </span>
+                <div className="min-w-0 flex-1">
+                  {project.url ? (
+                    <Link
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-sm font-medium text-foreground transition-colors hover:text-link"
+                    >
+                      {project.name}
+                      <ArrowUpRight
+                        className="h-3.5 w-3.5 text-faint"
+                        aria-hidden
+                      />
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </Link>
+                  ) : (
+                    <span className="text-sm font-medium text-foreground">
+                      {project.name}
+                    </span>
+                  )}
+                  <p className="text-sm text-muted-foreground">
+                    {project.description}
+                    {project.acquiredBy &&
+                      `. Acquired by ${project.acquiredBy}.`}
+                  </p>
+                  {project.caseStudies && (
+                    <CaseStudyLinks
+                      caseStudies={project.caseStudies}
+                      className="mt-2"
+                    />
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {testimonials.length > 0 && (
+        <section className="mt-8 border-t border-border pt-6">
+          <RelatedHeading>What people said</RelatedHeading>
+          <ul className="space-y-6">
+            {testimonials.map((testimonial) => {
+              const project = projectName(testimonial.project);
+              return (
+                <li key={testimonial.name}>
+                  <blockquote className="border-l-2 border-brand/40 pl-4 text-sm leading-relaxed text-foreground/85">
+                    {testimonial.testimonial}
+                  </blockquote>
+                  <div className="mt-3 flex items-center gap-3 pl-4">
+                    <Image
+                      src={testimonial.image}
+                      alt=""
+                      width={32}
+                      height={32}
+                      className="h-8 w-8 rounded-full object-cover"
+                    />
+                    <div className="min-w-0">
+                      <div className="text-sm font-medium text-foreground">
+                        {testimonial.name}
+                      </div>
+                      <div className="font-mono text-xs text-faint">
+                        {testimonial.designationAtTime} ·{" "}
+                        {project ?? testimonial.employerAtTime}
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+    </>
+  );
+}
 
 export function ExperienceDialog({
   experience,
@@ -24,23 +135,31 @@ export function ExperienceDialog({
         <DialogHeader>
           <DialogTitle className="text-xl font-bold flex flex-col gap-2">
             <span className="text-foreground">{experience.position}</span>
-            <Link
-              href={experience.website}
-              className="text-lg text-link hover:text-link-hover font-medium transition-colors"
-              target="_blank"
-            >
-              {experience.company}
-            </Link>
+            {experience.website ? (
+              <Link
+                href={experience.website}
+                className="text-lg text-link hover:text-link-hover font-medium transition-colors"
+                target="_blank"
+              >
+                {experience.company}
+              </Link>
+            ) : (
+              <span className="text-lg font-medium text-foreground/80">
+                {experience.company}
+              </span>
+            )}
             <span className="text-sm font-normal text-muted-foreground">
               {new Date(experience.startDate).toLocaleDateString("en-US", {
                 month: "long",
                 year: "numeric",
+                timeZone: "UTC",
               })}{" "}
               -{" "}
               {experience.endDate
                 ? new Date(experience.endDate).toLocaleDateString("en-US", {
                     month: "long",
                     year: "numeric",
+                    timeZone: "UTC",
                   })
                 : "Present"}
               {experience.industry ? ` · ${experience.industry}` : ""}
@@ -59,6 +178,7 @@ export function ExperienceDialog({
               </li>
             ))}
           </ul>
+          <RelatedWork company={experience.company} />
         </div>
       </DialogContent>
     </Dialog>

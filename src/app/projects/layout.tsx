@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 const description =
-  "Software Umair Jibran has built — product work at PuppyDog.io, MeraID and Afterwork, open-source tools, and non-profit projects — with the Node.js, TypeScript, AWS, GCP and LLM stack behind each one.";
+  "Software Umair Jibran has built — product work on CarePortals, PuppyDog.io, meraID and Afterwork, open-source tools, and a non-profit site — with the Node.js, TypeScript, AWS, GCP and LLM stack behind each one.";
 
 export const metadata: Metadata = {
   title: "Projects",

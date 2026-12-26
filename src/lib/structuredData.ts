@@ -14,6 +14,7 @@ import integrations from "@/data/integrations.json";
 import hiring from "@/data/hiring.json";
 import testimonials from "@/data/testimonials.json";
 import portfolio from "@/data/portfolio.json";
+import background from "@/data/background.json";
 import { WRITING_URL } from "@/lib/writing";
 import { currentRole, roles } from "@/lib/experience";
 import type { ProjectItem } from "@/types/project";
@@ -101,6 +102,19 @@ export function personNode() {
       .map((s) => s.link)
       .concat(WRITING_URL),
     knowsAbout: expertise,
+    alumniOf: background.education
+      .filter((entry) => entry.kind === "degree")
+      .map((entry) => ({
+        "@type": "CollegeOrUniversity",
+        name: entry.issuer,
+        ...(entry.url ? { url: entry.url } : {}),
+      })),
+    hasCredential: background.education.map((entry) => ({
+      "@type": "EducationalOccupationalCredential",
+      name: entry.title,
+      credentialCategory: entry.kind,
+      recognizedBy: organization(entry.issuer, entry.url),
+    })),
     worksFor: currentRole
       ? organization(currentRole.company, currentRole.website)
       : undefined,
@@ -111,7 +125,7 @@ export function personNode() {
       description:
         "Designs and runs backend systems, cloud infrastructure, and LLM-powered workflows, including the CRM, automation, and messaging integrations that feed them.",
       skills: expertise.join(", "),
-      occupationLocation: hiring.preferredRegions.map((region) => ({
+      occupationLocation: hiring.relocationRegions.map((region) => ({
         "@type": "AdministrativeArea",
         name: region,
       })),
@@ -120,7 +134,7 @@ export function personNode() {
       "@type": "Demand",
       name: `${hiring.availability}: ${hiring.roleTypes.join(" or ")}`,
       availability: "https://schema.org/InStock",
-      areaServed: hiring.preferredRegions.map((region) => ({
+      areaServed: hiring.relocationRegions.map((region) => ({
         "@type": "AdministrativeArea",
         name: region,
       })),
@@ -256,7 +270,7 @@ export function projectsGraph() {
         url: `${SITE_URL}/projects`,
         name: "Projects",
         description:
-          "Software Umair Jibran has built — product work, open-source tools, and non-profit projects — with the stack behind each one.",
+          "Software Umair Jibran has built — product work, open-source tools, and a non-profit site — with the stack behind each one.",
         inLanguage: "en",
         isPartOf: { "@id": WEBSITE_ID },
         about: { "@id": PERSON_ID },

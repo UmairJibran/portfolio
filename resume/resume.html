@@ -1,0 +1,139 @@
+<!doctype html>
+<!--
+  Source for public/assets/docs/resume.pdf. After editing, from the repo root:
+
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless \
+    --no-pdf-header-footer --print-to-pdf=public/assets/docs/resume.pdf \
+    resume/resume.html
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Umair Jibran - Resume</title>
+    <style>
+      @page {
+        size: letter;
+        margin: 0.42in 0.64in;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font: 9.7pt/1.17 Arial, Helvetica, sans-serif;
+        color: #000;
+      }
+      h1 {
+        font-size: 17pt;
+        text-align: center;
+      }
+      .contact {
+        margin: 3pt 0 5pt;
+        text-align: center;
+      }
+      a {
+        color: #1155cc;
+      }
+      h2 {
+        margin: 7pt 0 4pt;
+        padding-bottom: 2pt;
+        border-bottom: 1pt solid #000;
+        font-size: 11.5pt;
+      }
+      .role {
+        display: flex;
+        justify-content: space-between;
+        gap: 12pt;
+        margin-top: 5pt;
+      }
+      .role span:last-child {
+        white-space: nowrap;
+      }
+      .note {
+        font-style: italic;
+      }
+      ul {
+        padding-left: 17pt;
+      }
+      li {
+        margin-top: 1pt;
+      }
+      .rows p {
+        margin-top: 1pt;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>UMAIR JIBRAN</h1>
+    <p class="contact">
+      <a href="https://umairjibran.com">umairjibran.com</a> &nbsp;•&nbsp;
+      <a href="mailto:me@umairjibran.com">me@umairjibran.com</a>
+    </p>
+
+    <h2>SUMMARY</h2>
+    <p>
+      Senior software engineer with 5+ years of production experience across backend systems, cloud infrastructure,
+      and AI/ML. Currently at Algorithm, contributing to CarePortals, a telehealth platform. Previously at PuppyDog.io, where I owned backend, DevOps, and AI/ML infrastructure solo: built a mass
+      personalization pipeline producing 10,000+ tailored video renders per job, led a partial AWS-to-GCP migration that
+      cut infrastructure cost by ~36%, and lifted backend test coverage from 0 to ~75% while taking releases from
+      biweekly to daily. Before that, one of the first 10 hires at Productbox, leading two engineering teams.
+    </p>
+
+    <h2>EXPERIENCE</h2>
+    <div class="role">
+      <span><b>Algorithm</b> — Senior Software Engineer</span><span>Nov 2026 – Present</span>
+    </div>
+    <ul>
+      <li>Contributing to <b>CarePortals</b>, a telehealth platform combining e-commerce, EHR, and CRM.</li>
+      <li>Working AI-assisted engineering into the day-to-day development workflow, and turning vague product requirements into software that holds up in production.</li>
+    </ul>
+
+    <div class="role">
+      <span><b>PuppyDog.io</b> — Software Engineer</span><span>Remote &nbsp;|&nbsp; June 2025 – Dec 2026</span>
+    </div>
+    <p class="note">Sole owner of backend, DevOps, and AI/ML infrastructure. Also managed two frontend engineers and a QA engineer.</p>
+    <ul>
+      <li>Built the <b>mass personalization pipeline</b> — fans a single base demo into 10 to 10,000+ personalized video renders per job; integrated with HubSpot, Salesforce, SmartLead, and Slack.</li>
+      <li>Led a <b>partial AWS-to-GCP migration</b> of GPU inference workloads after scoping surfaced coupling that made a full migration uneconomical — delivered <b>~36% monthly infrastructure cost reduction</b>.</li>
+      <li>Split a tightly coupled <b>media pipeline into 11 independent, queue-driven services</b>, confining the GPU to the one workload that needs it and cutting the pipeline’s monthly infrastructure cost by <b>~80%</b>.</li>
+      <li>Raised <b>backend test coverage from 0 to ~75%</b> and tightened GitHub Actions CI, taking release cadence from biweekly to daily with meaningfully fewer production regressions.</li>
+      <li>Led <b>SOC2 Type I</b> as primary technical owner — designed its logging, access, and encryption controls.</li>
+      <li>Productionized open-source PyTorch models (LatentSync, video-retalking, OpenAI Whisper) on NVIDIA T4 / L4 / A100 GPUs with Docker + CUDA runtime containers; managed Terraform across AWS and GCP.</li>
+    </ul>
+
+    <div class="role">
+      <span><b>Productbox</b> — Full Stack Engineer</span><span>Peshawar, Pakistan &nbsp;|&nbsp; May 2021 – June 2025</span>
+    </div>
+    <p class="note">One of the first 10 hires. Led two engineering teams (3 and 4 engineers) and rescued a stalled project.</p>
+    <ul>
+      <li>Authored complete <b>Terraform infrastructure</b> (EC2, RDS, S3, CloudFront, Lambda) and built an automated Docker + Kubernetes deployment pipeline — cut release time by 75%, enabled 20+ production deploys per week.</li>
+      <li>Proposed and implemented an <b>AWS event-driven architecture</b> (SQS, EventBridge, Lambda) handling 1,000+ daily transactions with 25% faster processing; optimized schemas and queries to cut API response times by over 60%.</li>
+      <li>Engineered <b>meraID</b>, a web and cross-platform mobile app with E2E encryption (RSA-2048 + AES-256) and facial recognition; serverless APIs achieved 40% faster transaction processing. Migrated the production codebase from JavaScript to TypeScript, driving runtime errors to near zero.</li>
+    </ul>
+
+    <div class="role">
+      <span><b>Luminary Consulting</b> — Backend Consultant</span><span>Remote &nbsp;|&nbsp; May 2024 – Sept 2024</span>
+    </div>
+    <ul>
+      <li>Refactored a Google Drive-style S3-backed data management system, parallelizing controllers to cut API response times by over <b>50%</b>; extracted critical services into microservices, reducing system latency by <b>30%</b>.</li>
+    </ul>
+
+    <h2>SKILLS</h2>
+    <div class="rows">
+      <p><b>Languages:</b> Python, TypeScript, JavaScript</p>
+      <p><b>Backend:</b> Node.js, Express, REST, microservices, event-driven architecture, async job queues</p>
+      <p><b>Cloud &amp; DevOps:</b> AWS (EC2, App Runner, Lambda, S3, SQS, EventBridge, CloudFront), GCP (Cloud Run, Compute Engine, L4/A100 GPUs), Terraform, Docker, Kubernetes, GitHub Actions, hybrid-cloud architecture</p>
+      <p><b>AI / ML Infra:</b> PyTorch inference, GPU deployment (NVIDIA T4/L4/A100), CUDA runtime, OpenAI Whisper, FFmpeg, OpenAI &amp; Anthropic APIs</p>
+      <p><b>Databases:</b> PostgreSQL, MySQL, MongoDB, DynamoDB, Firestore</p>
+      <p><b>Observability &amp; Security:</b> Datadog, SOC2 Type I, E2E encryption (RSA-2048 + AES-256)</p>
+    </div>
+
+    <h2>EDUCATION &amp; OPEN SOURCE</h2>
+    <div class="rows">
+      <p><b>BS Computer Science</b>, City University of Science and Information Technology, Peshawar (Sept 2017 – Nov 2021).</p>
+      <p><b>GitHub Foundations Certification</b> (Nov 2024).</p>
+      <p><b>Open source:</b> Faker.js (12th top contributor, 25M+ weekly downloads), Serverless Examples (contributor), Waltzes (author of open-source GenAI cover letter + resume tool).</p>
+    </div>
+  </body>
+</html>
